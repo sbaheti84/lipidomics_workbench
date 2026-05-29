@@ -17,7 +17,7 @@ ENV/
 # Streamlit secrets
 # Keep config.toml, but never commit secrets
 # ----------------------------
-.streamlit/secrets.toml
+.streamlit
 
 # ----------------------------
 # Build / packaging outputs
@@ -51,6 +51,8 @@ dist/
 # Jupyter
 # ----------------------------
 .ipynb_checkpoints/
+.python-version
+.python-version
 
 # ----------------------------
 # Data files - avoid committing large uploads/results

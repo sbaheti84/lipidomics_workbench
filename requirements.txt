@@ -1,10 +1,12 @@
 streamlit
+streamlit-desktop-app
+pyinstaller
 pandas
 numpy
 matplotlib
-pyopenms
-xlsxwriter
-openpyxl
 plotly
-tornado
+openpyxl
+xlsxwriter
 scipy
+pyteomics
+pyopenms

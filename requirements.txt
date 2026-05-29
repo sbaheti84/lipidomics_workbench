@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+matplotlib
+pyopenms
+xlsxwriter
+openpyxl
+plotly
+tornado
+scipy

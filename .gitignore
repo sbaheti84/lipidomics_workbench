@@ -1,0 +1,75 @@
+# ----------------------------
+# Python cache files
+# ----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ----------------------------
+# Virtual environments
+# ----------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ----------------------------
+# Streamlit secrets
+# Keep config.toml, but never commit secrets
+# ----------------------------
+.streamlit/secrets.toml
+
+# ----------------------------
+# Build / packaging outputs
+# ----------------------------
+build/
+dist/
+*.spec
+
+# PyInstaller / Streamlit desktop temporary files
+*.manifest
+*.pkg
+*.app/
+*.dmg
+*.exe
+
+# ----------------------------
+# Logs and temporary files
+# ----------------------------
+*.log
+*.tmp
+*.temp
+.DS_Store
+
+# ----------------------------
+# IDE/editor files
+# ----------------------------
+.vscode/
+.idea/
+
+# ----------------------------
+# Jupyter
+# ----------------------------
+.ipynb_checkpoints/
+
+# ----------------------------
+# Data files - avoid committing large uploads/results
+# ----------------------------
+*.mzML
+*.mzml
+*.raw
+*.mgf
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.zip
+*.pdf
+
+# Keep example files if you intentionally add them later
+!example_data/
+!example_data/**
+!assets/
+!assets/**
+!faq/
+!faq/**

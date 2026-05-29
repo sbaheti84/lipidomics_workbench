@@ -1,0 +1,13 @@
+
+[server]
+maxUploadSize = 1024
+enableStaticServing = true
+
+[theme]
+base="light"
+primaryColor="#0066CC"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#F3F3F3"
+textColor="#000000"
+font="sans serif"
+    

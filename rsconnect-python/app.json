@@ -1,0 +1,12 @@
+{
+    "https://hsr-rsc-dev3.mayo.edu:1919/": {
+        "server_url": "https://hsr-rsc-dev3.mayo.edu:1919/",
+        "filename": "/Users/baheti.saurabh/Desktop/lipidomics_workbench/app",
+        "app_url": "https://hsr-rsc-dev3.mayo.edu:1919/LipidomicsWorkbench/",
+        "app_id": "8469c943-f064-4690-b973-57d4e15f3d70",
+        "app_guid": "8469c943-f064-4690-b973-57d4e15f3d70",
+        "title": "app",
+        "app_mode": "python-streamlit",
+        "app_store_version": 1
+    }
+}

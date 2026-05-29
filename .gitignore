@@ -17,7 +17,8 @@ ENV/
 # Streamlit secrets
 # Keep config.toml, but never commit secrets
 # ----------------------------
-.streamlit
+.streamlit/
+rsconnect-python/
 
 # ----------------------------
 # Build / packaging outputs

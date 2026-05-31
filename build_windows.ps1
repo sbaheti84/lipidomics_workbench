@@ -32,7 +32,6 @@ streamlit-desktop-app build app.py `
     --add-data "rt_v7_tg.py;." `
     --add-data "Skyline_Normalization_mapping_only.py;." `
     --add-data "Lipidomics_Target-IS_Normalizer.py;." `
-    --add-data "assets;assets" `
     --collect-all streamlit `
     --collect-all plotly `
     --collect-all openpyxl `

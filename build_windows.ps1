@@ -20,15 +20,11 @@ streamlit-desktop-app build app.py `
     "--theme.textColor=#1e293b" `
     "--theme.font=sans serif" `
   --pyinstaller-options `
-    --onedir `
+    --onefile `
     --paths "." `
-    --hidden-import adjust_rt_skyline `
-    --hidden-import adjust_rt_skyline_enhanced `
-    --hidden-import adjust_rt_skyline_enhanced_Apr2 `
     --hidden-import rt_v7_tg `
-    --hidden-import Skyline_Normalization `
-    --hidden-import Skyline_Normalization_enhanced `
     --hidden-import Skyline_Normalization_mapping_only `
+    --hidden-import Lipidomics_Target-IS_Normalizer `
     --hidden-import matplotlib.backends.backend_svg `
     --hidden-import matplotlib.backends.backend_pdf `
     --hidden-import matplotlib.backends.backend_agg `

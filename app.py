@@ -17,9 +17,21 @@ import streamlit as st
 
 
 # ==============================================================
-# Ensure Python can find modules in the current folder
+# PyInstaller Compatibility Layer for Standalone Builds
 # ==============================================================
-current_dir = os.path.dirname(os.path.abspath(__file__))
+def get_resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    try:
+        # PyInstaller creates a temp folder and stores path in _MEIPASS
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+
+    return os.path.normpath(os.path.join(base_path, relative_path))
+
+
+# Establish the correct runtime context directory
+current_dir = get_resource_path("")
 
 if current_dir not in sys.path:
     sys.path.insert(0, current_dir)
@@ -34,7 +46,7 @@ APP_MODULES = {
         "desc": "Align retention times using Skyline RT table and export corrected mzML.",
         "category": "Alignment Tools",
     },
-        "Skyline Normalization": {
+    "Skyline Normalization": {
         "module": "Skyline_Normalization_mapping_only",
         "desc": "Normalize intensity values across Skyline exports.",
         "category": "Data Processing",
@@ -134,10 +146,10 @@ def launch_app(app_name):
 # ==============================================================
 def load_module_safely(module_name: str):
     """
-    Load <module_name>.py directly from the same folder as app.py.
-    This avoids stale imports and gives better error messages.
+    Load <module_name>.py dynamically from the execution root directory.
+    This architecture natively supports unpacking in PyInstaller deployment environments.
     """
-    module_file = os.path.join(current_dir, f"{module_name}.py")
+    module_file = get_resource_path(f"{module_name}.py")
 
     if not os.path.exists(module_file):
         raise FileNotFoundError(
@@ -170,11 +182,11 @@ def load_module_safely(module_name: str):
 # ==============================================================
 # SIDEBAR
 # ==============================================================
-logo_path = os.path.join(current_dir, "assets", "logo.png")
+logo_path = get_resource_path(os.path.join("assets", "logo.png"))
 if os.path.exists(logo_path):
     st.sidebar.image(logo_path, width=160)
 
-logo_path2 = os.path.join(current_dir, "assets", "pandeylab_logo.png")
+logo_path2 = get_resource_path(os.path.join("assets", "pandeylab_logo.png"))
 if os.path.exists(logo_path2):
     st.sidebar.image(logo_path2, width=160)
 
@@ -197,24 +209,14 @@ st.sidebar.selectbox(
 
 st.sidebar.markdown("---")
 
-# ==============================================================
-# SIDEBAR
-# ==============================================================
-# ... (your existing logo and selectbox code) ...
-
-st.sidebar.markdown("---")
-
-# Add this Reset & Clear Cache block
+# Reset & Clear Cache block
 if st.sidebar.button("🔄 Reset App & Clear Cache", use_container_width=True):
-    # Clear both types of Streamlit caches
     st.cache_data.clear()
     st.cache_resource.clear()
     
-    # Clear the session state completely
     for key in list(st.session_state.keys()):
         del st.session_state[key]
         
-    # Rerun the app to start fresh
     st.rerun()
     
 # ==============================================================
@@ -279,7 +281,7 @@ else:
     app_choice = st.session_state.current_app
     app_meta = APP_MODULES[app_choice]
     module_name = app_meta["module"]
-    expected_module_path = os.path.join(current_dir, f"{module_name}.py")
+    expected_module_path = get_resource_path(f"{module_name}.py")
 
     col1, col2 = st.columns([0.85, 0.15])
 
@@ -310,7 +312,7 @@ else:
     try:
         if not os.path.exists(expected_module_path):
             st.error(f"Could not find module file: {expected_module_path}")
-            st.info("Make sure the Python file is in the same folder as app.py.")
+            st.info("Make sure the Python file is bundled in your PyInstaller specifications.")
             st.stop()
 
         app_module = load_module_safely(module_name)
@@ -321,7 +323,7 @@ else:
             st.error(f"Module '{module_name}.py' does not define a callable main() function.")
 
     except FileNotFoundError as e:
-        st.error("Module file not found.")
+        st.error("Module file not found inside runtime folder.")
         st.code(str(e))
 
     except ModuleNotFoundError as e:
@@ -342,5 +344,3 @@ else:
 
         with st.expander("Full traceback"):
             st.code(traceback.format_exc())
-
-

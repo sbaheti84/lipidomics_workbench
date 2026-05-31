@@ -182,6 +182,7 @@ def load_module_safely(module_name: str):
 # ==============================================================
 # SIDEBAR
 # ==============================================================
+# Logo checks evaluate safely without breaking when assets directory is absent
 logo_path = get_resource_path(os.path.join("assets", "logo.png"))
 if os.path.exists(logo_path):
     st.sidebar.image(logo_path, width=160)
